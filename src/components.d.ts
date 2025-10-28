@@ -6,56 +6,106 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 export namespace Components {
-    interface MyComponent {
+    interface AppDashboard {
+    }
+    interface TaskItem {
+        "completed": boolean;
+        "taskTitle": string;
+    }
+    interface TaskList {
         /**
-          * The first name
+          * @default []
          */
-        "first": string;
-        /**
-          * The last name
-         */
-        "last": string;
-        /**
-          * The middle name
-         */
-        "middle": string;
+        "tasks": { id: number; title: string; completed: boolean }[];
     }
 }
+export interface TaskItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTaskItemElement;
+}
+export interface TaskListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLTaskListElement;
+}
 declare global {
-    interface HTMLMyComponentElement extends Components.MyComponent, HTMLStencilElement {
+    interface HTMLAppDashboardElement extends Components.AppDashboard, HTMLStencilElement {
     }
-    var HTMLMyComponentElement: {
-        prototype: HTMLMyComponentElement;
-        new (): HTMLMyComponentElement;
+    var HTMLAppDashboardElement: {
+        prototype: HTMLAppDashboardElement;
+        new (): HTMLAppDashboardElement;
+    };
+    interface HTMLTaskItemElementEventMap {
+        "deleteClicked": void;
+        "toggleClicked": void;
+    }
+    interface HTMLTaskItemElement extends Components.TaskItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTaskItemElementEventMap>(type: K, listener: (this: HTMLTaskItemElement, ev: TaskItemCustomEvent<HTMLTaskItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTaskItemElementEventMap>(type: K, listener: (this: HTMLTaskItemElement, ev: TaskItemCustomEvent<HTMLTaskItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTaskItemElement: {
+        prototype: HTMLTaskItemElement;
+        new (): HTMLTaskItemElement;
+    };
+    interface HTMLTaskListElementEventMap {
+        "deleteTask": number;
+        "toggleTask": number;
+    }
+    interface HTMLTaskListElement extends Components.TaskList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLTaskListElementEventMap>(type: K, listener: (this: HTMLTaskListElement, ev: TaskListCustomEvent<HTMLTaskListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLTaskListElementEventMap>(type: K, listener: (this: HTMLTaskListElement, ev: TaskListCustomEvent<HTMLTaskListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLTaskListElement: {
+        prototype: HTMLTaskListElement;
+        new (): HTMLTaskListElement;
     };
     interface HTMLElementTagNameMap {
-        "my-component": HTMLMyComponentElement;
+        "app-dashboard": HTMLAppDashboardElement;
+        "task-item": HTMLTaskItemElement;
+        "task-list": HTMLTaskListElement;
     }
 }
 declare namespace LocalJSX {
-    interface MyComponent {
+    interface AppDashboard {
+    }
+    interface TaskItem {
+        "completed"?: boolean;
+        "onDeleteClicked"?: (event: TaskItemCustomEvent<void>) => void;
+        "onToggleClicked"?: (event: TaskItemCustomEvent<void>) => void;
+        "taskTitle"?: string;
+    }
+    interface TaskList {
+        "onDeleteTask"?: (event: TaskListCustomEvent<number>) => void;
+        "onToggleTask"?: (event: TaskListCustomEvent<number>) => void;
         /**
-          * The first name
+          * @default []
          */
-        "first"?: string;
-        /**
-          * The last name
-         */
-        "last"?: string;
-        /**
-          * The middle name
-         */
-        "middle"?: string;
+        "tasks"?: { id: number; title: string; completed: boolean }[];
     }
     interface IntrinsicElements {
-        "my-component": MyComponent;
+        "app-dashboard": AppDashboard;
+        "task-item": TaskItem;
+        "task-list": TaskList;
     }
 }
 export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
-            "my-component": LocalJSX.MyComponent & JSXBase.HTMLAttributes<HTMLMyComponentElement>;
+            "app-dashboard": LocalJSX.AppDashboard & JSXBase.HTMLAttributes<HTMLAppDashboardElement>;
+            "task-item": LocalJSX.TaskItem & JSXBase.HTMLAttributes<HTMLTaskItemElement>;
+            "task-list": LocalJSX.TaskList & JSXBase.HTMLAttributes<HTMLTaskListElement>;
         }
     }
 }
